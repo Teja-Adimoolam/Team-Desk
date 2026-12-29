@@ -1,0 +1,12 @@
+
+services:
+  backend:
+    build: ./backend
+    container_name: teamdesk-api
+    ports:
+      - "5000:5000"
+    env_file:
+      - ./backend/.env
+    environment:
+      DB_HOST: host.docker.internal
+    restart: unless-stopped
