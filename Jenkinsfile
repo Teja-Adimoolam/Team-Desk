@@ -53,7 +53,7 @@ pipeline {
                         echo ERROR: Environment file not accessible!
                         exit /b 1
                     )
-                
+                '''
             }
         }
     }
