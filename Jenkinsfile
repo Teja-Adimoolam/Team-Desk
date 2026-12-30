@@ -1,4 +1,4 @@
-
+```groovy
 pipeline {
     agent any
 
@@ -43,5 +43,19 @@ pipeline {
                 echo 'Docker Compose verification completed!'
             }
         }
+
+        stage('Environment File Access Check') {
+            steps {
+                bat '''
+                    if exist "C:/Users/teja3/TeamDesk/backend/.env" (
+                        echo Secure environment file is accessible!
+                    ) else (
+                        echo ERROR: Environment file not accessible!
+                        exit /b 1
+                    )
+                '''
+            }
+        }
     }
 }
+```
