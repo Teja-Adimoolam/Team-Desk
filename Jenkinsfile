@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -26,6 +27,13 @@ pipeline {
         stage('Docker Access Check') {
             steps {
                 bat '"C:/Users/teja3/AppData/Local/Programs/DockerDesktop/resources/bin/docker.exe" version'
+            }
+        }
+
+        stage('Docker Image Build') {
+            steps {
+                bat '"C:/Users/teja3/AppData/Local/Programs/DockerDesktop/resources/bin/docker.exe" build -t teamdesk-backend:latest ./backend'
+                echo 'TeamDesk Docker image built successfully!'
             }
         }
     }
