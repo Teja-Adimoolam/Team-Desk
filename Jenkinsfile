@@ -1,4 +1,4 @@
-```groovy
+
 pipeline {
     agent any
 
@@ -53,9 +53,8 @@ pipeline {
                         echo ERROR: Environment file not accessible!
                         exit /b 1
                     )
-                '''
+                
             }
         }
     }
 }
-```
