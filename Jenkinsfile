@@ -1,8 +1,8 @@
-
 pipeline {
     agent any
 
     stages {
+
         stage('Checkout') {
             steps {
                 checkout scm
@@ -22,11 +22,11 @@ pipeline {
                 echo 'Backend validation completed!'
             }
         }
-    }
-}
 
-stage('Docker Access Check') {
-    steps {
-        bat '"C:/Users/teja3/AppData/Local/Programs/DockerDesktop/resources/bin/docker.exe" version'
+        stage('Docker Access Check') {
+            steps {
+                bat '"C:/Users/teja3/AppData/Local/Programs/DockerDesktop/resources/bin/docker.exe" version'
+            }
+        }
     }
 }
