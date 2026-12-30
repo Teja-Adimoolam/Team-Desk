@@ -38,3 +38,12 @@ pipeline {
         }
     }
 }
+        
+        stage('Docker Compose Check') {
+            steps {
+                bat '"C:/Users/teja3/AppData/Local/Programs/DockerDesktop/resources/bin/docker.exe" compose version'
+            }
+        }
+    }
+}
+
