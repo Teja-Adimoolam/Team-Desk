@@ -6,7 +6,7 @@ services:
     ports:
       - "5000:5000"
     env_file:
-      - ./backend/.env
+      - "${TEAMDESK_ENV_FILE:-./backend/.env}"
     environment:
       DB_HOST: host.docker.internal
     restart: unless-stopped
