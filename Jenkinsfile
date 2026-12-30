@@ -40,20 +40,30 @@ pipeline {
         stage('Docker Compose Check') {
             steps {
                 bat '"C:/Users/teja3/AppData/Local/Programs/DockerDesktop/resources/bin/docker-compose.exe" version'
-                echo 'Docker Compose verification completed!'
             }
         }
 
         stage('Environment File Access Check') {
             steps {
-                bat '''
-                    if exist "C:/Users/teja3/TeamDesk/backend/.env" (
-                        echo Secure environment file is accessible!
-                    ) else (
-                        echo ERROR: Environment file not accessible!
-                        exit /b 1
-                    )
-                '''
+                bat 'if exist "C:/Users/teja3/TeamDesk/backend/.env" (echo Secure environment file is accessible!) else (echo ERROR: Environment file not accessible! & exit /b 1)'
+            }
+        }
+
+        stage('Docker Compose Workspace Validation') {
+            steps {
+                withEnv(['TEAMDESK_ENV_FILE=C:/Users/teja3/TeamDesk/backend/.env']) {
+                    bat '"C:/Users/teja3/AppData/Local/Programs/DockerDesktop/resources/bin/docker-compose.exe" -p teamdesk -f "%WORKSPACE%/docker-compose.yml" --project-directory "%WORKSPACE%" config --quiet'
+                }
+            }
+        }
+
+        stage('Deploy TeamDesk') {
+            steps {
+                withEnv(['TEAMDESK_ENV_FILE=C:/Users/teja3/TeamDesk/backend/.env']) {
+                    bat '"C:/Users/teja3/AppData/Local/Programs/DockerDesktop/resources/bin/docker-compose.exe" -p teamdesk -f "%WORKSPACE%/docker-compose.yml" --project-directory "%WORKSPACE%" up -d --build'
+                    bat '"C:/Users/teja3/AppData/Local/Programs/DockerDesktop/resources/bin/docker-compose.exe" -p teamdesk -f "%WORKSPACE%/docker-compose.yml" --project-directory "%WORKSPACE%" ps'
+                }
+                echo 'TeamDesk deployment completed!'
             }
         }
     }
